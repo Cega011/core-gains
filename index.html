@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#111714">
-    <meta name="description" content="Suplementos deportivos seleccionados para acompañarte en cada entrenamiento. Descubre Core Gains.">
+    <meta name="description" content="Core Gains te acerca suplementos y productos para tu bienestar y rendimiento, entrenes o no. Asesoría cercana para encontrar lo que mejor se adapte a vos.">
     <title>Core Gains — Entrena con intención</title>
     <style>
         :root {
@@ -38,9 +38,10 @@
             align-items: center;
             justify-content: space-between;
             padding: 20px max(6vw, 24px);
-            background: rgba(255, 254, 250, .96);
-            border-bottom: 1px solid var(--line);
+            background: rgba(9, 11, 10, .97);
+            border-bottom: 1px solid rgba(255, 255, 255, .12);
             backdrop-filter: blur(12px);
+            color: var(--white);
         }
         .logo {
             display: inline-flex;
@@ -62,9 +63,10 @@
         }
         .logo-image {
             display: block;
-            width: 150px;
+            width: 130px;
             height: 42px;
             object-fit: contain;
+            object-position: center;
         }
         .nav { display: flex; align-items: center; gap: 32px; }
         .nav a {
@@ -93,12 +95,11 @@
             font-size: 10px;
         }
         .category-bar {
-            position: sticky;
+            position: relative;
             z-index: 4;
-            top: 76px;
-            padding: 12px max(6vw, 24px);
+            padding: 9px max(6vw, 24px);
             border-bottom: 1px solid var(--line);
-            background: var(--lime);
+            background: var(--paper);
             backdrop-filter: blur(12px);
         }
         .category-bar-inner {
@@ -109,32 +110,49 @@
             max-width: 1440px;
             margin: 0 auto;
         }
-        .category-links { display: flex; align-items: center; gap: 20px; }
+        .category-links {
+            display: flex;
+            min-width: 0;
+            flex: 1 1 auto;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .category-links::-webkit-scrollbar { display: none; }
         .category-button {
-            padding: 6px 0;
+            padding: 8px 12px;
             border: 0;
-            border-bottom: 2px solid transparent;
             background: transparent;
-            color: var(--muted);
+            border-radius: 999px;
+            color: var(--forest);
             cursor: pointer;
             font-size: 10px;
             font-weight: 850;
-            letter-spacing: .06em;
+            letter-spacing: .04em;
             text-transform: uppercase;
+            transition: background .2s ease, color .2s ease;
             white-space: nowrap;
         }
-        .category-button:hover, .category-button[aria-pressed="true"] {
-            border-bottom-color: var(--lime);
-            color: var(--ink);
+        .category-button:hover {
+            background: #e8ebdf;
+            color: var(--forest);
         }
+        .category-button[aria-pressed="true"] {
+            background: var(--forest);
+            color: var(--white);
+        }
+        .category-button[aria-pressed="true"]:hover { background: var(--ink); }
         .search-form {
             display: flex;
             width: min(230px, 30vw);
             min-width: 170px;
+            flex-shrink: 0;
             align-items: center;
             gap: 8px;
             padding: 8px 11px;
             border: 1px solid var(--line);
+            border-radius: 999px;
             background: var(--white);
         }
         .search-form input {
@@ -152,24 +170,32 @@
         .hero {
             position: relative;
             display: grid;
-            min-height: 570px;
+            min-height: 620px;
             overflow: hidden;
             align-items: center;
             grid-template-columns: 1.05fr .95fr;
             padding: 70px max(9vw, 24px);
             color: var(--white);
-            background: var(--ink);
+            background-color: #090b0a;
+        }
+        .hero::before {
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+            background: url("images/products/core-gains-hero-products.png") center / min(74vw, 1010px) auto no-repeat;
+            content: "";
+            filter: brightness(1.12) saturate(1.08);
+            pointer-events: none;
         }
         .hero::after {
             position: absolute;
-            right: -100px;
-            bottom: -240px;
-            width: 650px;
-            height: 650px;
-            border: 1px solid rgba(183, 243, 74, .17);
-            border-radius: 50%;
-            box-shadow: 0 0 0 70px rgba(183, 243, 74, .025), 0 0 0 140px rgba(183, 243, 74, .025);
+            z-index: 0;
+            inset: 0;
+            background:
+                linear-gradient(90deg, #090b0a 0%, rgba(9, 11, 10, .94) 20%, rgba(9, 11, 10, .72) 33%, rgba(9, 11, 10, .18) 58%, transparent 78%),
+                linear-gradient(0deg, #090b0a 0%, rgba(9, 11, 10, .86) 5%, rgba(9, 11, 10, .45) 19%, transparent 42%, rgba(9, 11, 10, .2) 100%);
             content: "";
+            pointer-events: none;
         }
         .hero-copy { position: relative; z-index: 1; max-width: 570px; }
         .eyebrow {
@@ -196,12 +222,38 @@
             line-height: .96;
         }
         h1 span { color: var(--lime); }
+        .hero h1 {
+            margin: 0 0 14px;
+            font-size: clamp(38px, 4.2vw, 54px);
+            letter-spacing: -.07em;
+            line-height: 1.04;
+        }
+        .hero h1 span {
+            display: block;
+            max-width: 18ch;
+            margin-top: 7px;
+            font-size: .72em;
+            font-weight: 650;
+            letter-spacing: -.05em;
+            line-height: 1.14;
+        }
         .hero-copy p {
             max-width: 420px;
             color: #b8beb5;
             font-size: 15px;
             line-height: 1.8;
         }
+        .hero-copy .hero-tagline {
+            margin: 20px 0 0;
+            color: #d9dfd5;
+            font-family: Georgia, serif;
+            font-size: 14px;
+            font-style: italic;
+            letter-spacing: .04em;
+            line-height: 1.5;
+        }
+        .hero .eyebrow { margin-bottom: 12px; }
+        .hero .eyebrow::before { display: none; }
         .button {
             display: inline-flex;
             align-items: center;
@@ -221,30 +273,7 @@
             transition: transform .2s ease, background .2s ease;
         }
         .button:hover { transform: translateY(-2px); background: #c9ff70; }
-        .hero .button { margin-top: 20px; }
-        .hero-art {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            min-height: 390px;
-            place-items: center;
-        }
-        .orbit {
-            position: absolute;
-            width: min(390px, 80vw);
-            aspect-ratio: 1;
-            border: 1px solid rgba(183, 243, 74, .25);
-            border-radius: 50%;
-        }
-        .orbit::before, .orbit::after {
-            position: absolute;
-            border: 1px solid rgba(183, 243, 74, .14);
-            border-radius: 50%;
-            content: "";
-            inset: 28px;
-        }
-        .orbit::after { inset: 66px; }
-        .hero-product { transform: rotate(-8deg) scale(1.15); }
+        .hero .button { margin-top: 48px; }
         .product-visual {
             --accent: var(--lime);
             position: relative;
@@ -305,22 +334,9 @@
             font-size: 8px;
             letter-spacing: .08em;
         }
-        .hero-tag {
-            position: absolute;
-            right: 3%;
-            bottom: 12%;
-            padding: 12px 16px;
-            border: 1px solid rgba(255,255,255,.2);
-            background: rgba(17,23,20,.75);
-            color: var(--lime);
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: .13em;
-            text-transform: uppercase;
-        }
         .benefits {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             padding: 26px max(9vw, 24px);
             border-bottom: 1px solid var(--line);
             background: var(--paper);
@@ -333,6 +349,16 @@
             padding: 4px 12px;
         }
         .benefit-icon { color: var(--forest); font-size: 19px; }
+        .benefit-person-icon {
+            width: 21px;
+            height: 21px;
+            flex: 0 0 auto;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
         .benefit strong { display: block; font-size: 11px; }
         .benefit span:last-child { color: var(--muted); font-size: 10px; }
         .section { padding: 92px max(9vw, 24px); }
@@ -375,6 +401,18 @@
             font-weight: 750;
         }
         .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        .featured-section .products { max-width: 1080px; margin: 0 auto; }
+        @media (min-width: 1100px) {
+            #productos .products { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        .product-group-heading {
+            grid-column: 1 / -1;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+        }
+        .product-group-heading h3 { margin: 0 0 5px; font-size: 20px; letter-spacing: -.04em; }
+        .product-group-heading p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+        .featured-section[hidden] { display: none; }
         .product-card {
             overflow: hidden;
             border: 1px solid var(--line);
@@ -384,20 +422,19 @@
         .product-card-image {
             position: relative;
             display: grid;
-            min-height: 270px;
+            height: 270px;
+            min-height: 0;
             overflow: hidden;
             place-items: center;
-            background: var(--paper);
+            background: var(--white);
         }
-        .product-card-image::after {
+        .product-card-image::before {
             position: absolute;
-            right: -44px;
-            bottom: -86px;
-            width: 230px;
-            height: 230px;
-            border: 1px solid rgba(38,59,47,.1);
-            border-radius: 50%;
-            box-shadow: 0 0 0 34px rgba(38,59,47,.035);
+            z-index: 0;
+            inset: 0;
+            background-image: var(--product-background, none);
+            background-position: center;
+            background-size: cover;
             content: "";
         }
         .product-card-image .product-visual { z-index: 1; transform: scale(.88); }
@@ -417,7 +454,7 @@
         .product-image-open span {
             width: 100%;
             padding: 12px;
-            background: rgba(17,23,20,.92);
+            background: rgba(17,23,20,.78);
             color: var(--lime);
             font-size: 11px;
             font-weight: 900;
@@ -431,8 +468,29 @@
         .product-photo {
             z-index: 1;
             width: 100%;
-            height: 270px;
+            height: 100%;
             object-fit: contain;
+        }
+        .product-photo-original { object-fit: contain; }
+        .product-photo-cutout {
+            width: auto;
+            height: clamp(190px, 23vw, 238px);
+            max-width: 84%;
+            filter: saturate(1.1) contrast(1.04);
+        }
+        .product-photo-placeholder {
+            z-index: 1;
+            display: grid;
+            width: 100%;
+            height: 270px;
+            padding: 24px;
+            place-items: center;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 850;
+            letter-spacing: .1em;
+            text-align: center;
+            text-transform: uppercase;
         }
         .badge {
             position: absolute;
@@ -474,6 +532,7 @@
             transition: background .2s ease, color .2s ease;
         }
         .add-button:hover { background: var(--lime); color: var(--ink); }
+        .add-button:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
         .detail-button {
             display: flex;
             width: 100%;
@@ -556,6 +615,7 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 10px;
         }
+        .detail-gallery.single-image { grid-template-columns: minmax(0, 1fr); }
         .detail-slide { min-width: 0; scroll-snap-align: start; }
         .detail-slide h3 {
             margin: 0 0 8px;
@@ -603,15 +663,32 @@
         .detail-section { margin-top: 20px; }
         .detail-section h3 { margin: 0 0 7px; font-size: 12px; }
         .detail-section p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+        .detail-list { display: grid; gap: 6px; margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.6; }
         .detail-disclaimer { margin: 18px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
         .story {
+            position: relative;
+            isolation: isolate;
             display: grid;
+            min-height: 560px;
+            overflow: hidden;
             align-items: center;
-            gap: 56px;
-            grid-template-columns: 1fr 1fr;
-            padding: 76px max(9vw, 24px);
-            background: var(--forest);
+            gap: 24px 3vw;
+            grid-template-columns: minmax(170px, .75fr) minmax(0, 2fr) minmax(170px, .75fr);
+            grid-template-rows: 1fr auto;
+            padding: 58px max(6vw, 24px) 68px;
+            background: #090b0a;
             color: var(--white);
+            scroll-margin-top: 145px;
+        }
+        .story::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(9, 11, 10, .88) 0%, rgba(9, 11, 10, .7) 22%, rgba(9, 11, 10, .12) 50%, rgba(9, 11, 10, .7) 78%, rgba(9, 11, 10, .9) 100%),
+                linear-gradient(180deg, rgba(9, 11, 10, .5) 0%, transparent 34%, transparent 62%, rgba(9, 11, 10, .65) 100%);
+            content: "";
+            pointer-events: none;
         }
         .story-mark {
             display: grid;
@@ -624,9 +701,68 @@
             letter-spacing: -.13em;
             line-height: 1;
         }
-        .story h2 { margin: 13px 0 16px; font-size: clamp(32px, 4vw, 48px); letter-spacing: -.07em; line-height: 1; }
-        .story p { max-width: 440px; color: #c1ccc1; font-size: 13px; line-height: 1.8; }
-        .story .button { margin-top: 13px; }
+        .story-photo {
+            position: absolute;
+            z-index: -2;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 52%;
+        }
+        .story-message { position: relative; z-index: 1; grid-column: 1; grid-row: 1; }
+        .story h2 { margin: 0 0 22px; font-size: clamp(27px, 3vw, 42px); letter-spacing: -.07em; line-height: 1.06; }
+        .story h2 span { color: var(--lime); }
+        .story-philosophy { position: relative; z-index: 1; grid-column: 3; grid-row: 1; }
+        .story-philosophy-label {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--lime);
+            font-size: 10px;
+            font-weight: 850;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+        .story p { margin: 0; color: #f0f1ec; font-size: 13px; line-height: 1.8; }
+        .story-tagline {
+            position: relative;
+            z-index: 1;
+            grid-column: 1 / -1;
+            grid-row: 2;
+            align-self: end;
+            justify-self: center;
+            margin: 0;
+            color: var(--white);
+            font-family: Georgia, serif;
+            font-size: 14px;
+            font-style: italic;
+            letter-spacing: .04em;
+            text-align: center;
+            transform: translateY(14px);
+        }
+        .story .contact-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            gap: 10px;
+            padding: 0 18px;
+            border-radius: 4px;
+            background: #25d366;
+            color: #062c16;
+            font-size: 12px;
+            font-weight: 850;
+            transition: transform .2s ease, background .2s ease;
+        }
+        .story .contact-button:hover { transform: translateY(-2px); background: #4be17f; }
+        .contact-button svg {
+            width: 26px;
+            height: 26px;
+            flex: 0 0 auto;
+            fill: #fff;
+        }
+        .footer .logo-image { width: 130px; height: 49px; }
         .footer {
             display: flex;
             align-items: center;
@@ -652,21 +788,35 @@
         }
         @media (max-width: 760px) {
             .header { padding: 15px 20px; }
-            .nav { gap: 16px; }
-            .nav a { font-size: 10px; }
+            .logo-image { width: 104px; height: 36px; }
+            .nav { gap: 10px; }
+            .nav a { font-size: 9px; white-space: nowrap; }
             .nav a:first-child { display: none; }
-            .category-bar { top: 60px; padding: 10px 20px; }
+            .category-bar { padding: 10px 20px; }
             .category-bar-inner { align-items: stretch; flex-direction: column; gap: 8px; }
-            .category-links { gap: 18px; overflow-x: auto; scrollbar-width: none; }
+            .category-links { flex: 0 0 auto; gap: 8px; overflow-x: auto; scrollbar-width: none; }
             .category-links::-webkit-scrollbar { display: none; }
             .search-form { width: 100%; min-width: 0; }
-            .hero { min-height: auto; grid-template-columns: 1fr; padding: 72px 25px 35px; }
+            .hero {
+                min-height: 550px;
+                grid-template-columns: 1fr;
+                align-items: start;
+                padding: 72px 25px 35px;
+            }
+            .hero::before {
+                background-position: center bottom;
+                background-size: 100% auto;
+            }
+            .hero::after {
+                background: linear-gradient(180deg, rgba(9, 11, 10, .97) 0%, rgba(9, 11, 10, .92) 42%, rgba(9, 11, 10, .56) 68%, rgba(9, 11, 10, .18) 86%, #090b0a 100%);
+            }
             .hero-copy { text-align: center; }
             .hero-copy p { margin-right: auto; margin-left: auto; }
+            .hero h1 { font-size: clamp(36px, 8.8vw, 46px); }
+            .hero h1 span { margin-right: auto; margin-left: auto; }
             .hero .eyebrow { justify-content: center; }
-            .hero-art { min-height: 320px; }
-            .hero-tag { right: 0; bottom: 6%; }
-            .benefits { padding: 20px; }
+            .hero .button { margin-top: 42px; }
+            .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 8px; padding: 20px; }
             .benefit { flex-direction: column; gap: 5px; text-align: center; }
             .benefit span:last-child { display: none; }
             .section { padding: 66px 22px; }
@@ -674,9 +824,9 @@
             .catalog-toolbar { align-items: start; flex-direction: column; margin-top: 0; }
             .products { grid-template-columns: 1fr; gap: 14px; }
             .product-card { display: grid; grid-template-columns: .85fr 1fr; }
-            .product-card-image { min-height: 225px; }
+            .product-card-image { height: 225px; }
             .product-card-image .product-visual { transform: scale(.72); }
-            .product-photo { height: 225px; }
+            .product-photo-placeholder { height: 100%; }
             .product-info { display: flex; justify-content: center; flex-direction: column; padding: 15px; }
             .product-info h3 { font-size: 15px; }
             .dialog-content { grid-template-columns: 1fr; gap: 22px; padding: 18px; }
@@ -690,15 +840,37 @@
             }
             .detail-image-frame { min-height: 260px; }
             .detail-photo { height: 260px; }
-            .story { gap: 30px; grid-template-columns: 1fr; padding: 55px 22px; }
-            .story-mark { min-height: 180px; }
+            .story {
+                min-height: 720px;
+                align-content: stretch;
+                gap: 20px;
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: 1fr auto auto;
+                padding: 45px 22px;
+                text-align: center;
+            }
+            .story::before {
+                background:
+                    linear-gradient(180deg, rgba(9, 11, 10, .65) 0%, rgba(9, 11, 10, .25) 35%, rgba(9, 11, 10, .72) 100%),
+                    linear-gradient(90deg, rgba(9, 11, 10, .46), rgba(9, 11, 10, .46));
+            }
+            .story-message, .story-philosophy, .story-tagline { grid-column: 1; }
+            .story-message { grid-row: 1; }
+            .story-philosophy { grid-row: 2; }
+            .story-tagline { grid-row: 3; }
+            .story-message h2 { max-width: 360px; margin: 0 auto 18px; }
+            .story-philosophy { max-width: 500px; margin: 0 auto; }
+            .story-philosophy-label { margin-bottom: 8px; }
             .footer { align-items: start; flex-direction: column; }
             .footer-note { text-align: left; }
         }
         @media (max-width: 390px) {
-            .logo { font-size: 16px; }
-            .nav { gap: 10px; }
-            .cart { gap: 6px; padding: 9px 10px; }
+            .header { padding: 12px; }
+            .logo-image { width: 85px; height: 32px; }
+            .nav { gap: 6px; }
+            .nav a { font-size: 8px; }
+            .cart { gap: 4px; padding: 7px; }
+            .cart-count { width: 17px; height: 17px; }
             .product-card { grid-template-columns: .75fr 1fr; }
             .category-links { gap: 14px; }
             .category-button { font-size: 9px; }
@@ -710,14 +882,13 @@
 </head>
 <body>
     <header class="header">
-        <!-- Para usar tu logo: guarda la imagen en images/logo-core-gains.png y reemplaza estos dos spans por <img class="logo-image" src="images/logo-core-gains.png" alt="Core Gains">. -->
         <a class="logo" href="#" aria-label="Core Gains, inicio">
-            <span class="logo-mark"><img class="logo-image" src="images/logo-core-gains.png" alt="Core Gains"></span>
-            <span><img class="logo-image" src="images/logo-core-gains.png" alt="Core Gains"></span>
+        <img class="logo-image" src="images/logo-core-gains-header-transparent.png" alt="Core Gains">
         </a>
         <nav class="nav" aria-label="Navegación principal">
             <a href="#productos">Productos</a>
             <a href="#nosotros">Nuestra filosofía</a>
+            <a href="#contacto">Contacto</a>
             <a class="cart" href="#productos" aria-label="Carrito: 0 productos">
                 Carrito <span class="cart-count" aria-live="polite">0</span>
             </a>
@@ -729,9 +900,11 @@
                 <button class="category-button" type="button" data-filter="todas" aria-pressed="true">Todo</button>
                 <button class="category-button" type="button" data-filter="proteinas" aria-pressed="false">Proteínas</button>
                 <button class="category-button" type="button" data-filter="creatinas" aria-pressed="false">Creatinas</button>
-                <button class="category-button" type="button" data-filter="shakers" aria-pressed="false">Shakers</button>
                 <button class="category-button" type="button" data-filter="pre-entrenos" aria-pressed="false">Pre entrenos</button>
                 <button class="category-button" type="button" data-filter="aminoacidos" aria-pressed="false">Aminoácidos</button>
+                <button class="category-button" type="button" data-filter="ganadores-peso" aria-pressed="false">Ganadores de peso</button>
+                <button class="category-button" type="button" data-filter="otros" aria-pressed="false">Otros productos</button>
+                <button class="category-button" type="button" data-filter="shakers" aria-pressed="false">Shakers</button>
             </nav>
             <form class="search-form" id="product-search-form" role="search">
                 <span class="search-icon" aria-hidden="true">⌕</span>
@@ -744,189 +917,55 @@
     <main>
         <section class="hero">
             <div class="hero-copy">
-                <span class="eyebrow">Suplementación con propósito</span>
-                <h1>Tu esfuerzo.<br><span>Tu progreso.</span></h1>
-                <p>Suplementos deportivos seleccionados para acompañarte dentro y fuera del entrenamiento. Lo que necesitas para dar el siguiente paso.</p>
+                <span class="eyebrow">Un día a la vez</span>
+                <h1>Empezá por vos<span>El progreso se construye</span></h1>
                 <a class="button" href="#productos">Explorar productos <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="hero-art" aria-hidden="true">
-                <div class="orbit"></div>
-                <div class="product-visual hero-product">
-                    <span class="brand">CORE GAINS</span>
-                    <span class="product-name">WHEY</span>
-                    <span class="product-kind">PROTEIN</span>
-                    <span class="product-weight">PROTEÍNA EN POLVO</span>
-                </div>
-                <span class="hero-tag">Hecho para avanzar</span>
             </div>
         </section>
 
         <section class="benefits" aria-label="Beneficios">
             <div class="benefit"><span class="benefit-icon" aria-hidden="true">✳</span><div><strong>Calidad seleccionada</strong><span>Productos en los que confiamos</span></div></div>
             <div class="benefit"><span class="benefit-icon" aria-hidden="true">↗</span><div><strong>Compra fácil y segura</strong><span>Una experiencia sin complicaciones</span></div></div>
+            <div class="benefit">
+                <svg class="benefit-icon benefit-person-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="7" r="3"></circle>
+                    <path d="M5.5 21v-1.5a6.5 6.5 0 0 1 13 0V21"></path>
+                </svg>
+                <div><strong>Suplementos para todos</strong><span>Opciones para tu bienestar, con o sin entrenamiento</span></div>
+            </div>
             <div class="benefit"><span class="benefit-icon" aria-hidden="true">◎</span><div><strong>Enfoque en tu progreso</strong><span>Tu constancia es lo que cuenta</span></div></div>
+        </section>
+
+        <section class="section featured-section" id="featured-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow" style="color: var(--forest)">Selección Core Gains</span>
+                    <h2>Top productos</h2>
+                </div>
+                <p>La creatina Superior 14, la proteína Prostar Whey y la ISO Sensation.</p>
+            </div>
+            <div class="products" id="featured-products"></div>
         </section>
 
         <section class="section" id="productos">
             <div class="section-heading">
                 <div>
-                    <span class="eyebrow" id="product-kicker" style="color: var(--forest)">Favoritos de la comunidad</span>
-                    <h2 id="product-title">Top productos</h2>
+                    <span class="eyebrow" id="product-kicker" style="color: var(--forest)">Más productos</span>
+                    <h2 id="product-title">Todos los productos</h2>
                 </div>
-                <p id="product-description">Explora los favoritos de Core Gains o filtra por tu categoría preferida.</p>
+                <p id="product-description">Explora los productos disponibles o filtra por categoría.</p>
             </div>
             <div class="catalog-toolbar">
-                <p class="results-status" id="results-status" aria-live="polite">Mostrando 10 productos</p>
+                <p class="results-status" id="results-status" aria-live="polite">Cargando productos…</p>
                 <label class="sort-control" for="sort-products">Ordenar por
                     <select id="sort-products">
-                        <option value="sales">Más vendidos</option>
+                        <option value="name-asc">Nombre A–Z</option>
                         <option value="price-asc">Menor precio</option>
                         <option value="price-desc">Mayor precio</option>
                     </select>
                 </label>
             </div>
-            <div class="products">
-                <!-- Para usar una foto propia, reemplaza .product-visual por <img class="product-photo" src="images/mi-foto.jpg" alt="Nombre del producto">. -->
-                <article class="product-card" data-category="proteinas" data-price="749" data-sales="180">
-                    <div class="product-card-image">
-                        <span class="badge">Más elegido</span>
-                        <div class="product-visual" aria-hidden="true">
-                            <span class="brand">CORE GAINS</span><span class="product-name">WHEY</span><span class="product-kind">PROTEIN</span><span class="product-weight">900 G · VAINILLA</span>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-meta">Recuperación · 900 g</span>
-                        <h3>Whey Protein</h3>
-                        <p>Una opción práctica para complementar tu alimentación diaria.</p>
-                        <div class="product-buy"><span class="price">₡749</span><button class="add-button" type="button" aria-label="Añadir Whey Protein al carrito" data-product="Whey Protein">+</button></div>
-                    </div>
-                </article>
-                <article class="product-card" data-category="creatinas" data-price="429" data-sales="155">
-                    <div class="product-card-image">
-                        <span class="badge">Esencial</span>
-                        <div class="product-visual" style="--accent:#d9a7ff" aria-hidden="true">
-                            <span class="brand">CORE GAINS</span><span class="product-name">CREATINE</span><span class="product-kind">MONOHYDRATE</span><span class="product-weight">300 G · SIN SABOR</span>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-meta">Rendimiento · 300 g</span>
-                        <h3>Creatina Monohidratada</h3>
-                        <p>Un básico sencillo para sumar a tu rutina de entrenamiento.</p>
-                        <div class="product-buy"><span class="price">₡429</span><button class="add-button" type="button" aria-label="Añadir Creatina Monohidratada al carrito" data-product="Creatina Monohidratada">+</button></div>
-                    </div>
-                </article>
-                <article class="product-card" data-category="shakers" data-price="199" data-sales="60">
-                    <div class="product-card-image">
-                        <span class="badge">Para llevar</span>
-                        <div class="product-visual" style="--accent:#72d7d0; width:112px; height:205px; border-radius:18px 18px 25px 25px" aria-hidden="true">
-                            <span class="brand">CORE GAINS</span><span class="product-name">SHAKER</span><span class="product-kind">MIX · DRINK · GO</span><span class="product-weight">600 ML</span>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-meta">Accesorios · 600 ml</span>
-                        <h3>Core Shaker</h3>
-                        <p>Tu mezcla lista para llevar al entrenamiento.</p>
-                        <div class="product-buy"><span class="price">₡199</span><button class="add-button" type="button" aria-label="Añadir Core Shaker al carrito" data-product="Core Shaker">+</button></div>
-                    </div>
-                </article>
-                <article class="product-card" data-category="pre-entrenos" data-price="499" data-sales="115">
-                    <div class="product-card-image">
-                        <span class="badge">Pre entrenamiento</span>
-                        <div class="product-visual" style="--accent:#ff8f5c" aria-hidden="true">
-                            <span class="brand">CORE GAINS</span><span class="product-name">IGNITE</span><span class="product-kind">PRE-WORKOUT</span><span class="product-weight">30 SERVICIOS</span>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-meta">Entrenamiento · 30 servicios</span>
-                        <h3>Pre-entreno Ignite</h3>
-                        <p>Una opción para sumar a tu ritual antes de entrenar.</p>
-                        <div class="product-buy"><span class="price">₡499</span><button class="add-button" type="button" aria-label="Añadir Pre-entreno Ignite al carrito" data-product="Pre-entreno Ignite">+</button></div>
-                    </div>
-                </article>
-                <article class="product-card" data-category="aminoacidos" data-price="399" data-sales="72">
-                    <div class="product-card-image">
-                        <span class="badge">Aminoácidos</span>
-                        <div class="product-visual" style="--accent:#72d7d0" aria-hidden="true">
-                            <span class="brand">CORE GAINS</span><span class="product-name">AMINO</span><span class="product-kind">BCAA · EAA</span><span class="product-weight">30 SERVICIOS</span>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-meta">Aminoácidos · 30 servicios</span>
-                        <h3>Amino Blend</h3>
-                        <p>Una mezcla en polvo para acompañar tu rutina de entrenamiento.</p>
-                        <div class="product-buy"><span class="price">₡399</span><button class="add-button" type="button" aria-label="Añadir Amino Blend al carrito" data-product="Amino Blend">+</button></div>
-                    </div>
-                </article>
-                <article class="product-card" data-category="proteinas" data-price="899" data-sales="95">
-                    <div class="product-card-image">
-                        <span class="badge">Aislada</span>
-                        <div class="product-visual" style="--accent:#d9a7ff" aria-hidden="true">
-                            <span class="brand">CORE GAINS</span><span class="product-name">ISOLATE</span><span class="product-kind">WHEY PROTEIN</span><span class="product-weight">900 G · CHOCOLATE</span>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-meta">Proteínas · 900 g</span>
-                        <h3>Whey Isolate</h3>
-                        <p>Proteína en polvo para complementar tu alimentación.</p>
-                        <div class="product-buy"><span class="price">₡899</span><button class="add-button" type="button" aria-label="Añadir Whey Isolate al carrito" data-product="Whey Isolate">+</button></div>
-                    </div>
-                </article>
-                <article class="product-card" data-category="creatinas" data-price="499" data-sales="80">
-                    <div class="product-card-image">
-                        <span class="badge">Micronizada</span>
-                        <div class="product-visual" style="--accent:#d9a7ff" aria-hidden="true">
-                            <span class="brand">CORE GAINS</span><span class="product-name">CREATINE</span><span class="product-kind">MICRONIZED</span><span class="product-weight">300 G · SIN SABOR</span>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-meta">Creatinas · 300 g</span>
-                        <h3>Creatina Micronizada</h3>
-                        <p>Una alternativa de creatina para agregar a tu rutina.</p>
-                        <div class="product-buy"><span class="price">₡499</span><button class="add-button" type="button" aria-label="Añadir Creatina Micronizada al carrito" data-product="Creatina Micronizada">+</button></div>
-                    </div>
-                </article>
-                <article class="product-card" data-category="shakers" data-price="299" data-sales="35">
-                    <div class="product-card-image">
-                        <span class="badge">Edición Core</span>
-                        <div class="product-visual" style="--accent:#ff8f5c; width:112px; height:205px; border-radius:18px 18px 25px 25px" aria-hidden="true">
-                            <span class="brand">CORE GAINS</span><span class="product-name">SHAKER+</span><span class="product-kind">MIX · DRINK · GO</span><span class="product-weight">700 ML</span>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-meta">Accesorios · 700 ml</span>
-                        <h3>Core Shaker Plus</h3>
-                        <p>Un shaker reutilizable para preparar tus bebidas.</p>
-                        <div class="product-buy"><span class="price">₡299</span><button class="add-button" type="button" aria-label="Añadir Core Shaker Plus al carrito" data-product="Core Shaker Plus">+</button></div>
-                    </div>
-                </article>
-                <article class="product-card" data-category="pre-entrenos" data-price="549" data-sales="58">
-                    <div class="product-card-image">
-                        <span class="badge">Sabor cítrico</span>
-                        <div class="product-visual" style="--accent:#ff8f5c" aria-hidden="true">
-                            <span class="brand">CORE GAINS</span><span class="product-name">IGNITE</span><span class="product-kind">PRE-WORKOUT</span><span class="product-weight">30 SERVICIOS · CITRUS</span>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-meta">Pre entrenos · 30 servicios</span>
-                        <h3>Ignite Citrus</h3>
-                        <p>Pre-entreno en polvo con sabor cítrico.</p>
-                        <div class="product-buy"><span class="price">₡549</span><button class="add-button" type="button" aria-label="Añadir Ignite Citrus al carrito" data-product="Ignite Citrus">+</button></div>
-                    </div>
-                </article>
-                <article class="product-card" data-category="aminoacidos" data-price="449" data-sales="49">
-                    <div class="product-card-image">
-                        <span class="badge">EAA</span>
-                        <div class="product-visual" style="--accent:#d9a7ff" aria-hidden="true">
-                            <span class="brand">CORE GAINS</span><span class="product-name">EAA</span><span class="product-kind">ESSENTIAL AMINOS</span><span class="product-weight">30 SERVICIOS · BERRY</span>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-meta">Aminoácidos · 30 servicios</span>
-                        <h3>EAA Berry</h3>
-                        <p>Aminoácidos esenciales en polvo sabor frutos rojos.</p>
-                        <div class="product-buy"><span class="price">₡449</span><button class="add-button" type="button" aria-label="Añadir EAA Berry al carrito" data-product="EAA Berry">+</button></div>
-                    </div>
-                </article>
+            <div class="products" id="products-container">
                 <p class="empty-results" id="empty-results" hidden>No encontramos productos. Prueba otra búsqueda o categoría.</p>
             </div>
         </section>
@@ -939,17 +978,17 @@
             <div class="dialog-content">
                 <div>
                     <div class="gallery-tabs" aria-label="Imágenes del producto">
-                        <button type="button" data-gallery-target="cover-slide">Portada</button>
-                        <button type="button" data-gallery-target="nutrition-slide">Ficha nutricional</button>
+                        <button type="button" data-gallery-target="cover-slide">Vista principal</button>
+                        <button type="button" data-gallery-target="alternate-slide">Presentación</button>
                     </div>
                     <div class="detail-gallery" id="detail-gallery">
-                        <section class="detail-slide" id="cover-slide" aria-label="Imagen de portada">
-                            <h3>Portada del producto</h3>
+                        <section class="detail-slide" id="cover-slide" aria-label="Vista principal del producto">
+                            <h3>Vista principal del producto</h3>
                             <div class="detail-image-frame" id="cover-image-frame"></div>
                         </section>
-                        <section class="detail-slide" id="nutrition-slide" aria-label="Ficha nutricional">
-                            <h3>Ficha nutricional</h3>
-                            <div class="detail-image-frame" id="nutrition-image-frame"></div>
+                        <section class="detail-slide" id="alternate-slide" aria-label="Presentación del producto">
+                            <h3>Presentación</h3>
+                            <div class="detail-image-frame" id="alternate-image-frame"></div>
                         </section>
                     </div>
                 </div>
@@ -958,16 +997,24 @@
                     <h2 class="detail-title" id="detail-title"></h2>
                     <p class="detail-price" id="detail-price"></p>
                     <section class="detail-section">
-                        <h3>Descripción</h3>
+                        <h3>¿Para qué sirve?</h3>
                         <p id="detail-description"></p>
                     </section>
-                    <section class="detail-section">
-                        <h3>Beneficios</h3>
-                        <p id="detail-benefits"></p>
+                    <section class="detail-section" id="detail-prices-section">
+                        <h3>Presentaciones y precios</h3>
+                        <ul class="detail-list" id="detail-prices"></ul>
+                    </section>
+                    <section class="detail-section" id="detail-flavors-section">
+                        <h3>Sabores</h3>
+                        <p id="detail-flavors"></p>
                     </section>
                     <section class="detail-section">
-                        <h3>Cómo se usa</h3>
-                        <p id="detail-how-to"></p>
+                        <h3>Características clave</h3>
+                        <ul class="detail-list" id="detail-features"></ul>
+                    </section>
+                    <section class="detail-section" id="detail-advice-section">
+                        <h3>Consejo Core Gains</h3>
+                        <p id="detail-advice"></p>
                     </section>
                     <p class="detail-disclaimer">Revisa siempre la etiqueta del producto. La información de esta ficha es orientativa y no sustituye las indicaciones del fabricante ni el consejo de un profesional.</p>
                 </div>
@@ -975,18 +1022,24 @@
         </dialog>
 
         <section class="story" id="nosotros">
-            <div class="story-mark" aria-hidden="true">CG.</div>
-            <div>
-                <span class="eyebrow">Más que un producto</span>
-                <h2>El progreso se<br>construye diario.</h2>
-                <p>Core Gains nace para quienes entienden que cada repetición cuenta. Queremos hacer más fácil elegir tus suplementos y ayudarte a mantener el enfoque en lo que importa: tu constancia.</p>
-                <a class="button" href="#productos">Encuentra tus básicos <span aria-hidden="true">→</span></a>
+            <img class="story-photo" src="images/products/core-gains-philosophy-sharp.png" alt="Productos Core Gains en un entorno natural">
+            <div class="story-message">
+                <h2>El progreso se <span>construye diario.</span></h2>
+                <a class="contact-button" id="contacto" href="https://wa.me/50687432487?text=Hola%20Core%20Gains%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.83 11.83 0 0 0 12.1 0C5.57 0 .26 5.31.26 11.84c0 2.09.55 4.14 1.6 5.95L.17 24l6.36-1.67a11.8 11.8 0 0 0 5.56 1.42h.01c6.53 0 11.84-5.31 11.84-11.84a11.78 11.78 0 0 0-3.42-8.43ZM12.1 21.75a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.77.99 1.01-3.68-.23-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.9-9.9 2.65 0 5.14 1.03 7.01 2.9a9.85 9.85 0 0 1 2.9 7c0 5.47-4.44 9.91-9.9 9.91Zm5.43-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.17-.2.35-.05.65.15.3.7 1.29 1.68 2.08.23.1.42.16.57.21.24.08.46.07.63.04.19-.03 1.77-.72 2.02-1.42.25-.69.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Zm-5.48-6.7c-.17-.38-.35-.39-.52-.39h-.45c-.15 0-.4.06-.6.3-.2.25-.8.77-.8 1.87s.82 2.17.93 2.32c.12.15 1.61 2.44 3.89 3.43.54.23.96.37 1.29.47.54.17 1.03.14 1.42.09.44-.06 1.37-.56 1.57-1.1.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.47-.29-.25-.12-1.37-.67-1.59-.75-.22-.08-.38-.12-.54.13-.16.24-.61.75-.75.91-.14.16-.28.18-.53.06-.25-.13-1.03-.38-1.96-1.22-.73-.65-1.22-1.45-1.37-1.7-.14-.25-.02-.39.11-.52.11-.11.25-.29.38-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.44-.06-.12-.54-1.3-.76-1.79-.22-.57-.47-.58-.66-.59Z"/></svg>
+                    Contacto
+                </a>
             </div>
+            <div class="story-philosophy">
+                <span class="story-philosophy-label">Nuestra filosofía</span>
+                <p>Core Gains nace para quienes entienden que cada repetición cuenta. Queremos hacer más fácil elegir tus suplementos y ayudarte a mantener el enfoque en lo que importa: tu constancia.</p>
+            </div>
+            <p class="story-tagline">Better habits. Better life.</p>
         </section>
     </main>
 
     <footer class="footer">
-        <a class="logo" href="#" aria-label="Core Gains, inicio"><span class="logo-mark">CG</span><span>CORE GAINS</span></a>
+        <a class="logo" href="#" aria-label="Core Gains, inicio"><img class="logo-image" src="images/logo-core-gains-header-transparent.png" alt="Core Gains"></a>
         <span>© <span id="year"></span> Core Gains. Todos los derechos reservados.</span>
         <a class="social-link" href="https://www.instagram.com/coregains.ls/" target="_blank" rel="noopener noreferrer">Instagram · @coregains.ls</a>
         <span class="footer-note">Los suplementos no sustituyen una alimentación equilibrada.</span>
@@ -998,11 +1051,12 @@
         const cartLink = document.querySelector(".cart");
         const cartMessage = document.querySelector("#cart-message");
         const searchInput = document.querySelector("#product-search");
-        const productCards = [...document.querySelectorAll(".product-card")];
         const categoryButtons = [...document.querySelectorAll(".category-button")];
         const resultsStatus = document.querySelector("#results-status");
         const emptyResults = document.querySelector("#empty-results");
-        const productsContainer = document.querySelector(".products");
+        const productsContainer = document.querySelector("#products-container");
+        const featuredSection = document.querySelector("#featured-section");
+        const featuredContainer = document.querySelector("#featured-products");
         const sortSelect = document.querySelector("#sort-products");
         const productTitle = document.querySelector("#product-title");
         const productKicker = document.querySelector("#product-kicker");
@@ -1012,215 +1066,669 @@
         const detailCategory = document.querySelector("#detail-category");
         const detailPrice = document.querySelector("#detail-price");
         const detailDescription = document.querySelector("#detail-description");
-        const detailBenefits = document.querySelector("#detail-benefits");
-        const detailHowTo = document.querySelector("#detail-how-to");
+        const detailPrices = document.querySelector("#detail-prices");
+        const detailPricesSection = document.querySelector("#detail-prices-section");
+        const detailFlavors = document.querySelector("#detail-flavors");
+        const detailFlavorsSection = document.querySelector("#detail-flavors-section");
+        const detailFeatures = document.querySelector("#detail-features");
+        const detailAdvice = document.querySelector("#detail-advice");
+        const detailAdviceSection = document.querySelector("#detail-advice-section");
         const coverImageFrame = document.querySelector("#cover-image-frame");
-        const nutritionImageFrame = document.querySelector("#nutrition-image-frame");
+        const alternateImageFrame = document.querySelector("#alternate-image-frame");
+        const alternateImageSlide = document.querySelector("#alternate-slide");
+        const alternateImageButton = document.querySelector('[data-gallery-target="alternate-slide"]');
         const detailGallery = document.querySelector("#detail-gallery");
         let itemCount = 0;
         let selectedCategory = "todas";
 
-        // Cambia estas rutas al agregar tus archivos en images/products/.
-        const productDetails = {
-            "Whey Protein": {
-                category: "Proteínas",
-                description: "Proteína en polvo para complementar tu alimentación diaria.",
-                benefits: "Una forma práctica de sumar proteína a tu alimentación, de acuerdo con tus necesidades.",
-                howTo: "Mezcla la porción indicada en la etiqueta con agua o con la bebida que prefieras.",
-                coverImage: "",
-                nutritionImage: ""
-            },
-            "Creatina Monohidratada": {
-                category: "Creatinas",
-                description: "Creatina monohidratada sin sabor para incorporar a tu rutina.",
-                benefits: "Puede complementar una rutina de entrenamiento; los resultados varían entre personas.",
-                howTo: "Sigue la porción y las instrucciones indicadas en el envase.",
-                coverImage: "",
-                nutritionImage: ""
-            },
-            "Core Shaker": {
-                category: "Shakers",
-                description: "Shaker reutilizable de 600 ml para preparar y llevar tus bebidas.",
-                benefits: "Te permite mezclar y transportar tus bebidas con facilidad.",
-                howTo: "Agrega tu bebida, cierra bien la tapa y lava el shaker después de usarlo.",
-                coverImage: "",
-                nutritionImage: "",
-                nutritionNote: "No aplica: es un accesorio."
-            },
-            "Pre-entreno Ignite": {
-                category: "Pre entrenos",
-                description: "Pre-entreno en polvo para integrar a tu rutina previa al ejercicio.",
-                benefits: "Una opción práctica para tu ritual antes de entrenar; revisa sus ingredientes y contenido de cafeína.",
-                howTo: "Sigue la porción y preparación indicadas en la etiqueta. No excedas la porción recomendada.",
-                coverImage: "",
-                nutritionImage: ""
-            },
-            "Amino Blend": {
-                category: "Aminoácidos",
-                description: "Mezcla en polvo de aminoácidos para complementar tu rutina.",
-                benefits: "Una forma conveniente de incluir aminoácidos dentro de tu plan de alimentación.",
-                howTo: "Mezcla la porción indicada en el envase con agua.",
-                coverImage: "",
-                nutritionImage: ""
-            },
-            "Whey Isolate": {
-                category: "Proteínas",
-                description: "Proteína de suero aislada en polvo, sabor chocolate.",
-                benefits: "Una alternativa para complementar tu ingesta diaria de proteína.",
-                howTo: "Mezcla la porción indicada en la etiqueta con agua o con la bebida que prefieras.",
-                coverImage: "",
-                nutritionImage: ""
-            },
-            "Creatina Micronizada": {
-                category: "Creatinas",
-                description: "Creatina micronizada sin sabor para agregar a tu rutina.",
-                benefits: "Puede complementar una rutina de entrenamiento; los resultados varían entre personas.",
-                howTo: "Sigue la porción y las instrucciones indicadas en el envase.",
-                coverImage: "",
-                nutritionImage: ""
-            },
-            "Core Shaker Plus": {
-                category: "Shakers",
-                description: "Shaker reutilizable de 700 ml para preparar tus bebidas.",
-                benefits: "Más capacidad para mezclar y transportar tus bebidas.",
-                howTo: "Agrega tu bebida, cierra bien la tapa y lava el shaker después de usarlo.",
-                coverImage: "",
-                nutritionImage: "",
-                nutritionNote: "No aplica: es un accesorio."
-            },
-            "Ignite Citrus": {
-                category: "Pre entrenos",
-                description: "Pre-entreno en polvo con sabor cítrico.",
-                benefits: "Una opción para tu rutina previa al ejercicio; revisa sus ingredientes y contenido de cafeína.",
-                howTo: "Sigue la porción y preparación indicadas en la etiqueta. No excedas la porción recomendada.",
-                coverImage: "",
-                nutritionImage: ""
-            },
-            "EAA Berry": {
-                category: "Aminoácidos",
-                description: "Aminoácidos esenciales en polvo sabor frutos rojos.",
-                benefits: "Una forma conveniente de incluir aminoácidos dentro de tu plan de alimentación.",
-                howTo: "Mezcla la porción indicada en el envase con agua.",
-                coverImage: "",
-                nutritionImage: ""
-            }
-        };
-
         const categoryNames = {
-            todas: "Top productos.",
-            proteinas: "Proteínas.",
-            creatinas: "Creatinas.",
-            shakers: "Shakers.",
-            "pre-entrenos": "Pre entrenos.",
-            aminoacidos: "Aminoácidos."
+            todas: "Todos los productos",
+            proteinas: "Proteínas",
+            creatinas: "Creatinas",
+            shakers: "Shakers",
+            "pre-entrenos": "Pre entrenos",
+            aminoacidos: "Aminoácidos",
+            "ganadores-peso": "Ganadores de peso",
+            otros: "Otros productos"
         };
 
-        function renderProductImage(frame, imagePath, altText, fallbackVisual, placeholderText) {
+        const categoryDescriptions = {
+            proteinas: "Proteínas whey e ISO para complementar distintos objetivos de nutrición deportiva.",
+            creatinas: "Opciones de creatina para complementar entrenamientos de fuerza e intensidad.",
+            shakers: "Accesorios reutilizables para preparar y transportar bebidas.",
+            "pre-entrenos": "Verifica los ingredientes, el contenido de cafeína y las advertencias en el envase.",
+            aminoacidos: "Aminoácidos para complementar distintos objetivos de entrenamiento.",
+            "ganadores-peso": "Fórmulas hipercalóricas para complementar objetivos de aumento de peso y masa muscular.",
+            otros: "Complementos para apoyar diferentes objetivos de bienestar, nutrición y actividad física."
+        };
+
+        const productCatalog = [
+            {
+                name: "Ultimate Nutrition – Prostar Whey", category: "proteinas", subcategory: "proteinas-whey", featuredOrder: 2,
+                image: "images/products/processed/Whey/whey-prostar-prote-cutout.png",
+                prices: [["2 lbs", 29900], ["5 lbs", 49900], ["10 lbs", 84900]],
+                flavors: "Chocolate, Vainilla, Cookies & Cream, Cocoa Mocha, Fresa, Raspberry, Peanut Butter & Jelly y Mango.",
+                summary: "Proteína whey para apoyar la recuperación y complementar tu alimentación.",
+                purpose: "Ideal para quienes buscan desarrollar masa muscular, mejorar su recuperación después del entrenamiento y complementar su alimentación con proteína de calidad. Una excelente opción para acompañarte en cada etapa de tu entrenamiento.",
+                features: ["Proteína de suero de leche.", "Aporta aminoácidos esenciales.", "Ayuda al mantenimiento y desarrollo muscular.", "Disponible en diferentes tamaños y sabores."],
+                advice: "Una buena opción si entrenas regularmente y buscas alcanzar tus requerimientos diarios de proteína de una manera práctica."
+            },
+            {
+                name: "Mutant Whey", category: "proteinas", subcategory: "proteinas-whey",
+                image: "images/products/processed/Whey/whey-mutant-cutout.png",
+                prices: [["2 lbs", 24900], ["5 lbs", null], ["10 lbs", 74900]],
+                flavors: "Chocolate y Vanilla.",
+                summary: "Proteína para aumentar el consumo diario y apoyar la recuperación muscular.",
+                purpose: "Una alternativa para quienes buscan aumentar su consumo de proteína, favorecer la recuperación muscular y apoyar el desarrollo de masa muscular. Ideal para complementar una alimentación enfocada en objetivos fitness.",
+                features: ["Proteína de suero de leche.", "Aporta aminoácidos para los músculos.", "Apoya la recuperación después del ejercicio.", "Disponible en presentaciones de diferentes tamaños."],
+                advice: "Si buscas una proteína para complementar tu rutina diaria, esta es una alternativa que puedes considerar según tu presupuesto y necesidades."
+            },
+            {
+                name: "Optimum Nutrition – Gold Standard Whey", category: "proteinas", subcategory: "proteinas-whey",
+                image: "images/products/processed/Whey/whey-optimun-nutrition-cutout.png",
+                prices: [["2 lbs", 29900], ["5 lbs", 54900]],
+                flavors: "Vainilla, White Chocolate, Mocha Cappuccino, Double Rich Chocolate y Chocolate Coconut.",
+                summary: "Proteína whey versátil para complementar la alimentación deportiva.",
+                purpose: "Una de las opciones más reconocidas para complementar la alimentación con proteína de calidad. Ayuda a favorecer la recuperación después del entrenamiento y contribuye al crecimiento y mantenimiento de la masa muscular.",
+                features: ["Proteína de suero de leche.", "Combina diferentes fuentes de proteína whey.", "Aporta aminoácidos esenciales.", "Ideal para complementar una alimentación deportiva."],
+                advice: "Excelente alternativa para quienes buscan una proteína versátil que puedan incorporar fácilmente a su alimentación diaria."
+            },
+            {
+                name: "Ultimate Nutrition – Iso Sensation 93", category: "proteinas", subcategory: "proteinas-iso", featuredOrder: 3,
+                image: "images/products/processed/ISO/ISO-SENSATION-cutout.png",
+                prices: [["2 lbs", 31900], ["5 lbs", 61900]],
+                flavors: "Natural (sin sabor), Café Brazil, Banana Ice Cream, Cookies & Cream, Vainilla Bean, Chocolate Fudge y Strawberry.",
+                summary: "Proteína aislada con alto aporte proteico y menos carbohidratos y grasas.",
+                purpose: "Ideal para quienes buscan aumentar su consumo de proteína y apoyar el desarrollo muscular sin añadir grandes cantidades de carbohidratos y grasas. Una excelente opción para complementar planes de alimentación enfocados en mejorar la composición corporal.",
+                features: ["Proteína aislada de suero.", "Alto contenido de proteína.", "Baja cantidad de carbohidratos y grasas.", "Diferentes sabores y presentaciones."],
+                advice: "Una buena alternativa si buscas priorizar el aporte de proteína y controlar las calorías de tu alimentación."
+            },
+            {
+                name: "Dymatize – ISO 100", category: "proteinas", subcategory: "proteinas-iso",
+                image: "images/products/processed/ISO/ISO-100-cutout.png",
+                prices: [["1,3 lbs", 29900], ["3 lbs", 46900], ["5 lbs", 79900]],
+                flavors: "Birthday Cake Pebbles, Chocolate Gourmet, Chocolate Peanut Butter, Cocoa Pebbles, Cookies & Cream, Fresa, Fruity Pebbles, Fudge Brownie y Vainilla.",
+                summary: "Proteína aislada e hidrolizada con alto aporte proteico.",
+                purpose: "Una proteína diseñada para quienes buscan un aporte elevado de proteína y una digestión rápida. Ayuda a complementar la alimentación, favorecer la recuperación y apoyar el desarrollo muscular.",
+                features: ["Proteína aislada e hidrolizada.", "Alto aporte de proteína por porción.", "Baja en carbohidratos y grasas.", "Amplia variedad de sabores."],
+                advice: "Ideal si buscas una proteína ligera, con diferentes opciones de sabores y un alto aporte proteico."
+            },
+            {
+                name: "Superior 14 – ISO Definition", category: "proteinas", subcategory: "proteinas-iso",
+                image: "images/products/processed/ISO/ISO-DEFINITION-cutout.png",
+                prices: [["5 lbs", 51900], ["10 lbs", 89900]],
+                flavors: "Chocolate, Chocolate Hazelnut y Vainilla.",
+                summary: "Proteína tipo ISO para complementar objetivos de composición corporal.",
+                purpose: "Una alternativa para quienes buscan complementar su alimentación con proteína y apoyar el mantenimiento y desarrollo muscular. Ideal para acompañar rutinas de entrenamiento y objetivos de composición corporal.",
+                features: ["Proteína tipo ISO.", "Alto aporte proteico.", "Disponible en presentaciones grandes.", "Opciones de sabores clásicos."],
+                advice: "Si consumes proteína diariamente, las presentaciones grandes pueden ser una alternativa práctica para mantener tu suplementación."
+            },
+            {
+                name: "Goodlife – Creatine (Sin sabor)", category: "creatinas",
+                image: "images/products/processed/creatinas/goodlife-creatina-unflavored-cutout.png",
+                prices: [["50 servidas", 17900], ["200 servidas", 35900]], flavors: "Sin sabor.",
+                summary: "Creatina monohidratada sin sabor en dos presentaciones.",
+                purpose: "La creatina ayuda a mejorar la fuerza, potencia y rendimiento durante ejercicios intensos. Es una excelente aliada para quienes buscan progresar en sus entrenamientos y favorecer el desarrollo de masa muscular.",
+                features: ["Creatina monohidratada.", "Sin sabor.", "Disponible en dos presentaciones.", "Apoya el rendimiento en ejercicios de fuerza."],
+                advice: "La constancia es fundamental. La creatina ofrece mejores resultados cuando se consume diariamente y se combina con entrenamiento regular."
+            },
+            {
+                name: "Goodlife – Creatine Mango", category: "creatinas",
+                image: "images/products/processed/creatinas/goodlife-creatina-mango-cutout.png",
+                prices: [["50 servidas", 18900], ["200 servidas", 37900]], flavors: "Mango.",
+                summary: "Creatina con sabor a mango para complementar el entrenamiento.",
+                purpose: "Ofrece los beneficios de la creatina para apoyar la fuerza, potencia y rendimiento físico. Una alternativa para quienes buscan mejorar sus entrenamientos y prefieren una opción con sabor.",
+                features: ["Creatina con sabor a mango.", "Ayuda al rendimiento físico.", "Apoya la fuerza y potencia muscular.", "Disponible en dos presentaciones."],
+                advice: "Si prefieres los suplementos con sabor, esta puede ser una excelente alternativa para incorporar la creatina a tu rutina."
+            },
+            {
+                name: "MuscleMeds – Creatine Decanate", category: "creatinas",
+                image: "images/products/processed/creatinas/musclemeds-creatina-cutout.png",
+                prices: [["60 servidas", 21900]], flavors: "Sin sabor.",
+                summary: "Creatina sin sabor en presentación de 60 servicios.",
+                purpose: "Diseñada para complementar el entrenamiento y apoyar el rendimiento muscular. Es una alternativa para quienes buscan trabajar su fuerza, potencia y desempeño durante ejercicios exigentes.",
+                features: ["Suplemento de creatina.", "Presentación de 60 servicios.", "Sin sabor.", "Orientada al rendimiento físico."],
+                advice: "Antes de elegirla, revisa la composición y cantidad de creatina por porción para compararla con otras opciones del catálogo."
+            },
+            {
+                name: "Optimum Nutrition – Micronized Creatine", category: "creatinas",
+                image: "images/products/processed/creatinas/optimun-creatina-cutout.png",
+                prices: [["60 servidas", 23900], ["120 servidas", 34900]], flavors: "Sin sabor.",
+                summary: "Creatina monohidratada micronizada en dos presentaciones.",
+                purpose: "Ayuda a mejorar la fuerza y potencia muscular, favoreciendo el rendimiento en entrenamientos intensos. Una excelente opción para quienes buscan progresar en sus cargas y apoyar el desarrollo muscular.",
+                features: ["Creatina monohidratada micronizada.", "Sin sabor.", "Fácil de combinar con otras bebidas.", "Dos presentaciones disponibles."],
+                advice: "Es una excelente opción para quienes buscan una creatina monohidratada de una marca reconocida y desean mantener una suplementación constante."
+            },
+            {
+                name: "JNX Sports – The Curse Creatine", category: "creatinas",
+                image: "images/products/processed/creatinas/jnx-creatina-cutout.png",
+                prices: [["60 servidas", 19900], ["100 servidas", 25900]], flavors: "Sin sabor.",
+                summary: "Creatina sin sabor en presentaciones de 60 y 100 servicios.",
+                purpose: "Ayuda a complementar el entrenamiento aportando creatina para favorecer la fuerza, potencia y rendimiento durante actividades físicas de alta intensidad.",
+                features: ["Suplemento de creatina.", "Sin sabor.", "Dos presentaciones disponibles.", "Ideal para complementar rutinas de fuerza."],
+                advice: "Compara la cantidad de creatina por servicio y el número de porciones para encontrar la presentación que mejor se adapte a tu rutina."
+            },
+            {
+                name: "Superior 14 – Creatine Monohydrate", category: "creatinas", featuredOrder: 1,
+                image: "images/products/processed/creatinas/superior14-creatina-cutout.png",
+                prices: [["60 servidas", 19900]], flavors: "Sin sabor.",
+                summary: "Creatina monohidratada sin sabor en presentación de 60 servicios.",
+                purpose: "Una opción para quienes buscan mejorar su rendimiento físico, aumentar su fuerza y apoyar el desarrollo muscular. La creatina es uno de los suplementos más estudiados para el entrenamiento de fuerza.",
+                features: ["Creatina monohidratada.", "Sin sabor.", "Presentación de 60 servicios.", "Apoya la fuerza y potencia muscular."],
+                advice: "Ideal si buscas una opción sencilla para complementar tus entrenamientos sin añadir sabores a tus bebidas."
+            },
+            {
+                name: "Mutant – Creatine Monohydrate", category: "creatinas",
+                image: "images/products/processed/creatinas/mutant-creatina-cutout.png",
+                prices: [["60 servidas", 18900]], flavors: "Sin sabor.",
+                summary: "Creatina monohidratada Mutant en presentación de 60 servicios.",
+                purpose: "La creatina monohidratada ayuda a mejorar la fuerza, potencia y rendimiento durante ejercicios intensos. Una buena alternativa para quienes buscan aumentar su desempeño y apoyar el crecimiento muscular.",
+                features: ["Creatina monohidratada.", "Sin sabor.", "Marca Mutant.", "Enfocada en fuerza y rendimiento."],
+                advice: "Una buena opción para quienes ya tienen una rutina de entrenamiento establecida y buscan complementar su progreso."
+            },
+            {
+                name: "Mutant – CreaKong", category: "creatinas",
+                image: "images/products/creatinas/image.png",
+                cardImage: "images/products/processed/creatinas/mutant-creakong-cutout.png",
+                prices: [["75 servidas", 22900]], flavors: "",
+                summary: "Fórmula de creatina Mutant para complementar entrenamientos intensos.",
+                purpose: "Un suplemento de la marca Mutant, pensado para quienes buscan complementar su entrenamiento, mejorar su rendimiento y trabajar en el desarrollo de fuerza y masa muscular.",
+                features: ["Fórmula de creatina de Mutant.", "Presentación de 75 servicios.", "Diseñada para complementar entrenamientos intensos.", "Alternativa dentro de la línea de creatinas de la marca."],
+                advice: "Revisa su fórmula y composición para conocer los ingredientes y beneficios específicos de esta presentación antes de compararla con una creatina monohidratada tradicional."
+            },
+            {
+                name: "Optimum Nutrition – Amino Energy", category: "aminoacidos",
+                image: "images/products/processed/amino%C3%A1cidos/Amino-optimun-cutout.png",
+                prices: [["30 servidas", 19900]],
+                flavors: "Blue Raspberry, Blue Lemonade, Fruit Fusion, Grape, Green Apple, Juicy Strawberry, Strawberry Lime y Watermelon.",
+                summary: "Aminoácidos e ingredientes energéticos para acompañar tus sesiones de ejercicio.",
+                purpose: "Una combinación de aminoácidos e ingredientes energéticos ideal para quienes buscan mantenerse activos, mejorar su concentración y complementar sus entrenamientos. Una opción práctica para acompañar tus sesiones de ejercicio.",
+                features: ["Contiene aminoácidos.", "Incluye cafeína e ingredientes energéticos.", "Ayuda a mantener el estado de alerta.", "Amplia variedad de sabores."],
+                advice: "Ideal si buscas combinar aminoácidos y energía en un mismo producto. Ten en cuenta su contenido de cafeína si ya consumes café u otros estimulantes."
+            },
+            {
+                name: "Optimum Nutrition – Amino Energy + Electrolitos", category: "aminoacidos",
+                image: "images/products/processed/amino%C3%A1cidos/Amino-optimun-electolitos-cutout.png",
+                prices: [["30 servidas", 21900]], flavors: "Strawberry Burst y Watermelon.",
+                summary: "Aminoácidos y electrolitos para complementar la hidratación.",
+                purpose: "Combina aminoácidos y electrolitos para complementar tu alimentación y apoyar la hidratación durante la actividad física. Una alternativa para quienes buscan mantenerse activos y complementar sus entrenamientos con una fórmula más completa.",
+                features: ["Combinación de aminoácidos y electrolitos.", "Diseñado para complementar la hidratación.", "Incluye ingredientes energéticos.", "Disponible en dos sabores."],
+                advice: "Una buena alternativa para quienes realizan entrenamientos intensos y buscan complementar tanto su aporte de aminoácidos como de electrolitos."
+            },
+            {
+                name: "Goodlife – BCAA + Energy", category: "aminoacidos",
+                image: "images/products/processed/amino%C3%A1cidos/BCAA-amino-energy-cutout.png",
+                prices: [["30 servidas", 16900]], flavors: "Strawberry Kiwi y Watermelon.",
+                summary: "BCAA e ingredientes energéticos para complementar tu entrenamiento.",
+                purpose: "Combina aminoácidos de cadena ramificada con ingredientes energéticos para complementar tu entrenamiento. Ideal para quienes buscan apoyar su actividad física y mantenerse enfocados durante sus sesiones de ejercicio.",
+                features: ["Contiene BCAA: leucina, isoleucina y valina.", "Incluye ingredientes energéticos.", "Ayuda a complementar el aporte de aminoácidos.", "Dos opciones de sabor."],
+                advice: "Puede ser una opción interesante si buscas un suplemento que combine BCAA y energía. Recuerda que una alimentación con suficiente proteína también aporta estos aminoácidos."
+            },
+            {
+                name: "Goodlife – EAA + Energy", category: "aminoacidos",
+                image: "images/products/processed/amino%C3%A1cidos/EAA-amino-energy-cutout.png",
+                prices: [["30 servidas", 17900]], flavors: "Strawberry Kiwi y Watermelon.",
+                summary: "Aminoácidos esenciales e ingredientes energéticos.",
+                purpose: "Aporta aminoácidos esenciales que el organismo necesita para construir proteínas y apoyar el mantenimiento muscular. Su combinación con ingredientes energéticos lo convierte en una alternativa para complementar tus entrenamientos.",
+                features: ["Contiene aminoácidos esenciales (EAA).", "Incluye ingredientes energéticos.", "Apoya la síntesis de proteínas musculares.", "Disponible en dos sabores."],
+                advice: "Los EAA aportan los nueve aminoácidos esenciales. Son una alternativa para complementar tu alimentación cuando buscas cubrir tus necesidades de aminoácidos."
+            },
+            {
+                name: "Mutant – Madness", category: "pre-entrenos",
+                image: "images/products/processed/pre%20entrenos/mutant-preentreno-cutout.png",
+                prices: [["30 servidas", 19900]], flavors: "Blue Raspberry y Fruit Punch.",
+                summary: "Pre-entreno Mutant para apoyar la energía, concentración y rendimiento.",
+                purpose: "Prepárate para entrenar con mayor intensidad. Su fórmula está diseñada para apoyar la energía, concentración y rendimiento físico, ayudándote a afrontar sesiones exigentes y mantenerte enfocado en tus objetivos.",
+                features: ["Suplemento pre-entrenamiento.", "Fórmula con ingredientes energéticos.", "Diseñado para apoyar el enfoque.", "Dos opciones de sabor."],
+                advice: "Ideal para quienes buscan un impulso adicional antes de sus entrenamientos. Revisa su contenido de cafeína y evita combinarlo con otros estimulantes."
+            },
+            {
+                name: "Cellucor – C4", category: "pre-entrenos",
+                image: "images/products/processed/pre%20entrenos/C4-preentreno-cutout.png",
+                prices: [["30 servidas", 18900], ["60 servidas", null]],
+                flavors: "Fruit Punch, Grape, Icy Blue Raspberry, Orange, Pink Lemonade, Green Apple y Watermelon.",
+                summary: "Pre-entreno para apoyar la energía y concentración antes de entrenar.",
+                purpose: "Uno de los pre-entrenos más conocidos para quienes buscan mejorar su energía y concentración antes de entrenar. Su fórmula está diseñada para apoyar el rendimiento físico y ayudarte a afrontar tus sesiones con mayor intensidad.",
+                features: ["Fórmula pre-entrenamiento.", "Contiene ingredientes relacionados con el rendimiento físico.", "Diseñado para apoyar la energía y el enfoque.", "Amplia variedad de sabores."],
+                advice: "Una buena opción para quienes se inician en el mundo de los pre-entrenos, siempre revisando la versión específica y su contenido de cafeína."
+            },
+            {
+                name: "BSN – N.O.-Xplode", category: "pre-entrenos",
+                image: "images/products/processed/pre%20entrenos/no-xplode-preentreno-cutout.png",
+                prices: [["30 servidas", 24900], ["60 servidas", 39900]],
+                flavors: "Grape y otros por confirmar.",
+                summary: "Pre-entreno BSN para acompañar sesiones exigentes.",
+                purpose: "Diseñado para quienes buscan llevar sus entrenamientos a otro nivel. Su fórmula combina ingredientes orientados a apoyar la energía, concentración y rendimiento durante sesiones de ejercicio exigentes.",
+                features: ["Fórmula pre-entrenamiento.", "Incluye ingredientes energéticos.", "Diseñado para apoyar el enfoque.", "Disponible en diferentes presentaciones."],
+                advice: "Si buscas un pre-entreno para sesiones exigentes, esta es una alternativa interesante. Revisa su contenido de estimulantes antes de combinarlo con otros suplementos."
+            },
+            {
+                name: "JNX Sports – The Curse", category: "pre-entrenos",
+                image: "images/products/processed/pre%20entrenos/JNX-preentreno-cutout.png",
+                prices: [["30 servidas", 18900]], flavors: "Blue Raspberry, Piña Colada y Green Apple.",
+                summary: "Pre-entreno JNX para apoyar energía, concentración e intensidad.",
+                purpose: "Ideal para quienes buscan un impulso antes de entrenar. Su fórmula está diseñada para apoyar la energía, concentración e intensidad, ayudándote a mantenerte enfocado durante tus sesiones de ejercicio.",
+                features: ["Suplemento pre-entrenamiento.", "Fórmula con ingredientes estimulantes.", "Diseñado para apoyar el rendimiento.", "Tres opciones de sabor."],
+                advice: "Una buena alternativa para quienes buscan complementar sus entrenamientos con un pre-entreno. Evita consumirlo cerca de la hora de dormir."
+            },
+            {
+                name: "Mutant – Mass Gainer", category: "ganadores-peso",
+                image: "images/products/ganadores-peso/mutant-mass-gainer.png",
+                cardImage: "images/products/processed/ganadores-peso/mutant-mass-gainer-cutout.png",
+                prices: [["5 lbs", 28900], ["15 lbs", 59900]],
+                flavors: "Cookies & Cream, Triple Chocolate y Vanilla.",
+                summary: "Ganador de peso con proteínas y carbohidratos para dietas de volumen.",
+                purpose: "¿Te cuesta subir de peso? Mutant Mass Gainer te ayuda a incrementar tu consumo diario de calorías, proteínas y carbohidratos, facilitando la creación de un superávit calórico para apoyar el aumento de peso y el desarrollo muscular.",
+                features: ["Combinación de proteínas y carbohidratos.", "Alto aporte de calorías.", "Diseñado para complementar dietas de volumen.", "Disponible en dos tamaños y diferentes sabores."],
+                advice: "Si tienes dificultades para consumir suficientes calorías durante el día, un ganador de peso puede ser un gran aliado para complementar tu alimentación."
+            },
+            {
+                name: "Mutant – Mass Gainer Extreme 2500", category: "ganadores-peso",
+                image: "images/products/ganadores-peso/mutant-mass-extreme-2500.png",
+                cardImage: "images/products/processed/ganadores-peso/mutant-mass-extreme-2500-cutout.png",
+                prices: [["2.2 lbs", 18900], ["6 lbs", 29900], ["12 lbs", null]],
+                flavors: "Chocolate y Vanilla.",
+                summary: "Ganador de peso para complementar dietas enfocadas en volumen.",
+                purpose: "Una alternativa para quienes buscan aumentar su consumo de calorías y facilitar el proceso de subir de peso. Su combinación de nutrientes ayuda a complementar dietas enfocadas en el aumento de masa muscular.",
+                features: ["Ganador de peso.", "Aporte de calorías y carbohidratos.", "Contiene proteínas.", "Disponible en sabores Chocolate y Vanilla."],
+                advice: "Si tu objetivo es aumentar de peso, recuerda que lo más importante es mantener un superávit calórico acompañado de entrenamiento de fuerza."
+            },
+            {
+                name: "Optimum Nutrition – Serious Mass", category: "ganadores-peso",
+                image: "images/products/ganadores-peso/optimun-serious-mass.png",
+                cardImage: "images/products/processed/ganadores-peso/optimun-serious-mass-cutout.png",
+                prices: [["6 lbs", 35900]], flavors: "Chocolate Peanut Butter y Vainilla.",
+                summary: "Fórmula hipercalórica con proteínas y carbohidratos.",
+                purpose: "Una excelente opción para quienes necesitan aumentar su consumo de calorías y tienen dificultades para subir de peso. Aporta proteínas y carbohidratos para complementar la alimentación y apoyar el desarrollo de masa muscular.",
+                features: ["Fórmula hipercalórica.", "Alto aporte de carbohidratos.", "Contiene proteínas.", "Diseñado para apoyar objetivos de aumento de peso."],
+                advice: "Especialmente útil para personas con un alto gasto energético o que tienen dificultades para alcanzar sus necesidades calóricas mediante las comidas."
+            },
+            {
+                name: "MuscleMeds – Carnivor Mass", category: "ganadores-peso",
+                image: "images/products/ganadores-peso/musclemeds-carnivor-mass.png",
+                cardImage: "images/products/processed/ganadores-peso/musclemeds-carnivor-mass-cutout.png",
+                prices: [["6 lbs", 37900]], flavors: "Chocolate y Cookies & Cream.",
+                summary: "Ganador de peso para complementar dietas de volumen.",
+                purpose: "Diseñado para quienes buscan aumentar su consumo diario de calorías y proteínas con el objetivo de ganar peso y desarrollar masa muscular. Una alternativa para complementar una alimentación enfocada en el crecimiento muscular.",
+                features: ["Ganador de peso.", "Aporta proteínas y carbohidratos.", "Diseñado para complementar dietas de volumen.", "Dos opciones de sabor."],
+                advice: "Ideal para quienes buscan complementar una dieta de aumento de peso. Recuerda que el entrenamiento y la alimentación siguen siendo fundamentales para conseguir resultados."
+            },
+            {
+                name: "PureGold – Colágeno", category: "otros",
+                image: "images/products/otros/puregold-colageno.png",
+                cardImage: "images/products/processed/otros/puregold-colageno-cutout.png",
+                prices: [["300 g", 18900]], flavors: "Lemonade, Mango, Orange y Mojito.",
+                summary: "Colágeno en polvo en presentación de 300 g y 25 servicios.",
+                purpose: "Una alternativa para complementar tu alimentación con colágeno, una proteína importante para la estructura de la piel, articulaciones, huesos y tejidos conectivos. Ideal para quienes buscan incorporar este nutriente a sus hábitos de bienestar.",
+                features: ["Suplemento de colágeno.", "Presentación de 300 gramos.", "25 servicios.", "Cuatro opciones de sabor."],
+                advice: "El colágeno puede complementar una alimentación equilibrada, pero no sustituye una dieta variada ni garantiza por sí solo mejoras en la piel o las articulaciones."
+            },
+            {
+                name: "Goodlife – L-Carnitine", category: "otros",
+                image: "images/products/otros/goodlife-l-carnitine.png",
+                cardImage: "images/products/processed/otros/goodlife-l-carnitine-cutout.png",
+                prices: [["30 servidas", 19900]], flavors: "Watermelon.",
+                summary: "L-carnitina para personas activas que buscan apoyar sus objetivos de bienestar.",
+                purpose: "La L-carnitina participa en el proceso mediante el cual el organismo transporta ácidos grasos para utilizarlos como fuente de energía. Es un complemento comercializado para personas activas que buscan apoyar sus objetivos de actividad física y bienestar.",
+                features: ["Contiene L-carnitina.", "Participa en el metabolismo de las grasas.", "Presentación de 30 servicios.", "Sabor Watermelon."],
+                advice: "Recuerda que ningún suplemento quema grasa por sí solo. La alimentación, el ejercicio y la constancia son los factores principales para mejorar la composición corporal."
+            },
+            {
+                name: "CLA + Carnitine", category: "otros",
+                image: "images/products/otros/goodlife-cla-carnitine.png",
+                cardImage: "images/products/processed/otros/goodlife-cla-carnitine-cutout.png",
+                prices: [["50 servidas", 24900]], flavors: "Blue Raspberry y Watermelon.",
+                summary: "Combinación de CLA y L-carnitina para complementar hábitos activos.",
+                purpose: "Combina CLA y L-carnitina, dos ingredientes utilizados en suplementos orientados al control de peso y la composición corporal. Una alternativa para quienes buscan complementar sus hábitos de entrenamiento y alimentación.",
+                features: ["Combinación de CLA y L-carnitina.", "Presentación de 50 servicios.", "Dos opciones de sabor.", "Complemento para personas físicamente activas."],
+                advice: "Si tu objetivo es reducir grasa corporal, recuerda que el déficit calórico y la actividad física son mucho más importantes que depender de un suplemento."
+            },
+            {
+                name: "Nutrex – Lipo 6 Black Intense", category: "otros",
+                image: "images/products/otros/nutrex-lipo-6-black-intense.png",
+                cardImage: "images/products/processed/otros/nutrex-lipo-6-black-intense-cutout.png",
+                prices: [["60 cápsulas", 20900]], flavors: "",
+                summary: "Fórmula termogénica en cápsulas para complementar programas de control de peso.",
+                purpose: "Un suplemento termogénico comercializado para acompañar programas de control de peso. Su fórmula está diseñada para aportar ingredientes estimulantes y complementar objetivos relacionados con la composición corporal.",
+                features: ["Fórmula termogénica.", "Presentación de 60 cápsulas.", "Contiene ingredientes estimulantes.", "Diseñado para complementar programas de control de peso."],
+                advice: "Es importante revisar su contenido de estimulantes y evitar combinarlo con pre-entrenos, bebidas energéticas u otros productos con cafeína. No es adecuado para todas las personas."
+            },
+            {
+                name: "Goodlife – Omega 3", category: "otros",
+                image: "images/products/otros/goodlife-omega-3.png",
+                cardImage: "images/products/processed/otros/goodlife-omega-3-cutout.png",
+                prices: [["90 cápsulas", 12900]], flavors: "Sin sabor.",
+                summary: "Ácidos grasos Omega 3 en presentación de 90 cápsulas.",
+                purpose: "Una excelente opción para complementar tu alimentación con ácidos grasos esenciales Omega 3, conocidos por su aporte al funcionamiento normal del corazón, el cerebro y la salud general.",
+                features: ["Fuente de ácidos grasos Omega 3.", "Contiene grasas esenciales.", "Presentación de 90 cápsulas.", "Ideal para complementar una alimentación equilibrada."],
+                advice: "Al elegir un Omega 3, fíjate especialmente en la cantidad de EPA y DHA que aporta cada porción, ya que son componentes importantes de este suplemento."
+            },
+            {
+                name: "SmartShake – Batman Logo", category: "shakers",
+                image: "images/products/processed/shakers/batman-logo-shaker-cutout.png",
+                prices: [["Unidad", 11900]], flavors: "",
+                summary: "Shaker SmartShake con diseño Batman Logo.",
+                purpose: "Shaker reutilizable SmartShake con diseño Batman Logo.",
+                features: [], advice: ""
+            },
+            {
+                name: "The Batman DC Shaker", category: "shakers",
+                image: "images/products/processed/shakers/batman-shaker-cutout.png",
+                prices: [["Unidad", 11900]], flavors: "",
+                summary: "Shaker DC con diseño The Batman.",
+                purpose: "Shaker reutilizable con diseño The Batman DC.",
+                features: [], advice: ""
+            },
+            {
+                name: "Blender Bottle Pro Stack", category: "shakers",
+                image: "images/products/processed/shakers/Blender-bottle-shaker-cutout.png",
+                prices: [["Unidad", 9900]], flavors: "",
+                summary: "Shaker Blender Bottle Pro Stack.",
+                purpose: "Shaker reutilizable Blender Bottle Pro Stack para preparar y transportar bebidas.",
+                features: [], advice: ""
+            },
+            {
+                name: "SmartShake – Iron Maiden", category: "shakers",
+                image: "images/products/processed/shakers/iron-miden-shaker-cutout.png",
+                prices: [["Unidad", 11900]], flavors: "",
+                summary: "Shaker SmartShake con diseño Iron Maiden.",
+                purpose: "Shaker reutilizable SmartShake con diseño Iron Maiden.",
+                features: [], advice: ""
+            },
+            {
+                name: "SmartShake – Reforce Stainless (rosa)", category: "shakers",
+                image: "images/products/processed/shakers/smart-shaker-pink-cutout.png",
+                prices: [["Unidad", 9900]], flavors: "",
+                summary: "Botella SmartShake Reforce Stainless rosa.",
+                purpose: "Botella SmartShake Reforce Stainless en color rosa.",
+                features: [], advice: ""
+            },
+            {
+                name: "SmartShake – Reforce Stainless (blanca)", category: "shakers",
+                image: "images/products/processed/shakers/smart-shaker-white-cutout.png",
+                prices: [["Unidad", 9900]], flavors: "",
+                summary: "Botella SmartShake Reforce Stainless blanca.",
+                purpose: "Botella SmartShake Reforce Stainless en color blanco.",
+                features: [], advice: ""
+            },
+            {
+                name: "SmartShake – Reforce Stainless (verde)", category: "shakers",
+                image: "images/products/processed/shakers/smart-shaker-cutout.png",
+                prices: [["Unidad", 9900]], flavors: "",
+                summary: "Botella SmartShake Reforce Stainless verde.",
+                purpose: "Botella SmartShake Reforce Stainless en color verde.",
+                features: [], advice: ""
+            },
+            {
+                name: "SmartShake O2GO", category: "shakers",
+                image: "images/products/processed/shakers/shaker-cutout.png",
+                prices: [["Unidad", 8490]], flavors: "",
+                summary: "Shaker SmartShake O2GO.",
+                purpose: "Shaker reutilizable SmartShake O2GO.",
+                features: [], advice: ""
+            },
+            {
+                name: "SmartShake – Superman DC", category: "shakers",
+                image: "images/products/processed/shakers/superman-shaker-cutout.png",
+                prices: [["Unidad", 11900]], flavors: "",
+                summary: "Shaker SmartShake con diseño Superman DC.",
+                purpose: "Shaker reutilizable SmartShake con diseño Superman DC.",
+                features: [], advice: ""
+            }
+        ].map((product) => ({
+            ...product,
+            categoryName: categoryNames[product.category],
+            cardImage: product.cardImage || (product.image && product.image.endsWith("-cutout.png") ? product.image : null),
+            alternateImage: product.image && product.image.endsWith("-cutout.png")
+                ? product.image.replace("-cutout.png", "-fondo.jpg")
+                : null
+        }));
+        const productDetails = new Map(productCatalog.map((product) => [product.name, product]));
+
+        function formatPrice(amount) {
+            return `₡${String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
+        }
+
+        function getAvailablePrices(product) {
+            return product.prices.filter(([, amount]) => amount !== null);
+        }
+
+        function getProductPriceLabel(product) {
+            const availablePrices = getAvailablePrices(product);
+            if (availablePrices.length === 0) {
+                return "Agotado";
+            }
+
+            const lowestPrice = Math.min(...availablePrices.map(([, amount]) => amount));
+            return availablePrices.length > 1 ? `Desde ${formatPrice(lowestPrice)}` : formatPrice(lowestPrice);
+        }
+
+        function createProductCard(product, isFeatured = false) {
+            const card = document.createElement("article");
+            card.className = "product-card";
+            card.dataset.category = product.category;
+            card.dataset.subcategory = product.subcategory || "";
+            card.dataset.productName = product.name;
+
+            const imageContainer = document.createElement("div");
+            imageContainer.className = "product-card-image";
+
+            if (isFeatured) {
+                const badge = document.createElement("span");
+                badge.className = "badge";
+                badge.textContent = "Esencial";
+                imageContainer.append(badge);
+            }
+
+            if (product.image) {
+                const image = document.createElement("img");
+                image.className = "product-photo";
+                image.src = product.cardImage || product.image;
+                image.alt = product.name;
+                image.loading = "lazy";
+                image.decoding = "async";
+                if (product.cardImage && product.cardImage.endsWith("-cutout.png")) {
+                    image.classList.add("product-photo-cutout");
+                    imageContainer.style.setProperty(
+                        "--product-background",
+                        'url("images/products/Fondo-productos.jpeg")'
+                    );
+                } else {
+                    image.classList.add("product-photo-original");
+                }
+                imageContainer.append(image);
+            } else {
+                const placeholder = document.createElement("div");
+                placeholder.className = "product-photo-placeholder";
+                placeholder.textContent = "Foto próximamente";
+                imageContainer.append(placeholder);
+            }
+
+            const imageButton = document.createElement("button");
+            imageButton.className = "product-image-open";
+            imageButton.type = "button";
+            imageButton.setAttribute("aria-label", `Ver detalles de ${product.name}`);
+            imageButton.setAttribute("aria-haspopup", "dialog");
+            const imageButtonLabel = document.createElement("span");
+            imageButtonLabel.textContent = "Ver detalles →";
+            imageButton.append(imageButtonLabel);
+            imageButton.addEventListener("click", () => openProductDetails(card));
+            imageContainer.append(imageButton);
+
+            const info = document.createElement("div");
+            info.className = "product-info";
+
+            const meta = document.createElement("span");
+            meta.className = "product-meta";
+            meta.textContent = product.categoryName;
+
+            const title = document.createElement("h3");
+            title.textContent = product.name;
+
+            const description = document.createElement("p");
+            description.textContent = product.summary;
+
+            const detailButton = document.createElement("button");
+            detailButton.className = "detail-button";
+            detailButton.type = "button";
+            detailButton.textContent = "Ver detalles →";
+            detailButton.setAttribute("aria-haspopup", "dialog");
+            detailButton.addEventListener("click", () => openProductDetails(card));
+
+            const buyRow = document.createElement("div");
+            buyRow.className = "product-buy";
+
+            const price = document.createElement("span");
+            price.className = "price";
+            price.textContent = getProductPriceLabel(product);
+
+            const addButton = document.createElement("button");
+            addButton.className = "add-button";
+            addButton.type = "button";
+            addButton.setAttribute("aria-label", `Añadir ${product.name} al carrito`);
+            addButton.dataset.product = product.name;
+            addButton.textContent = "+";
+            addButton.disabled = getAvailablePrices(product).length === 0;
+
+            buyRow.append(price, addButton);
+            info.append(meta, title, description, detailButton, buyRow);
+            card.append(imageContainer, info);
+            return card;
+        }
+
+        function createProductGroupHeading(titleText, descriptionText) {
+            const heading = document.createElement("div");
+            heading.className = "product-group-heading";
+
+            const title = document.createElement("h3");
+            title.textContent = titleText;
+
+            const description = document.createElement("p");
+            description.textContent = descriptionText;
+            heading.append(title, description);
+            return heading;
+        }
+
+        const wheyGroupHeading = createProductGroupHeading(
+            "Whey",
+            "Proteínas de suero de leche para complementar tu alimentación y apoyar la recuperación."
+        );
+        const isoGroupHeading = createProductGroupHeading(
+            "Proteínas ISO",
+            "Proteínas aisladas de suero con alto aporte proteico y menos carbohidratos y grasas."
+        );
+
+        featuredContainer.append(...productCatalog
+            .filter((product) => product.featuredOrder !== undefined)
+            .sort((first, second) => first.featuredOrder - second.featuredOrder)
+            .map((product) => createProductCard(product, true)));
+        productsContainer.prepend(...productCatalog.map((product) => createProductCard(product)));
+        const productCards = [...productsContainer.querySelectorAll(".product-card")];
+
+        function renderProductImage(frame, imagePath, altText, placeholderText) {
             frame.replaceChildren();
             if (imagePath) {
                 const image = document.createElement("img");
                 image.className = "detail-photo";
                 image.src = imagePath;
                 image.alt = altText;
+                image.loading = "lazy";
                 frame.append(image);
                 return;
             }
 
-            if (fallbackVisual) {
-                frame.append(fallbackVisual.cloneNode(true));
-                return;
-            }
-
             const placeholder = document.createElement("div");
-            placeholder.className = "nutrition-placeholder";
-            const title = document.createElement("strong");
-            title.textContent = "Ficha nutricional";
-            const message = document.createElement("span");
-            message.textContent = placeholderText;
-            placeholder.append(title, message);
+            placeholder.className = "product-photo-placeholder";
+            placeholder.textContent = placeholderText;
             frame.append(placeholder);
         }
 
         function openProductDetails(card) {
-            const productName = card.querySelector(".add-button").dataset.product;
-            const details = productDetails[productName];
+            const productName = card.dataset.productName;
+            const details = productDetails.get(productName);
             if (!details) {
-                throw new Error(`Falta agregar la información de ${productName} a productDetails.`);
+                throw new Error(`Falta agregar la información de ${productName} al catálogo de productos.`);
             }
 
             detailTitle.textContent = productName;
-            detailCategory.textContent = details.category;
-            detailPrice.textContent = card.querySelector(".price").textContent;
-            detailDescription.textContent = details.description;
-            detailBenefits.textContent = details.benefits;
-            detailHowTo.textContent = details.howTo;
+            detailCategory.textContent = details.categoryName;
+            detailPrice.textContent = getProductPriceLabel(details);
+            detailDescription.textContent = details.purpose;
+            detailPrices.replaceChildren(...details.prices.map(([presentation, amount]) => {
+                const item = document.createElement("li");
+                item.textContent = `${presentation}: ${amount === null ? "Agotado" : formatPrice(amount)}`;
+                return item;
+            }));
+            detailPricesSection.hidden = details.prices.length === 0;
+            detailFlavors.textContent = details.flavors;
+            detailFlavorsSection.hidden = !details.flavors;
+            detailFeatures.replaceChildren(...details.features.map((feature) => {
+                const item = document.createElement("li");
+                item.textContent = feature;
+                return item;
+            }));
+            detailFeatures.closest(".detail-section").hidden = details.features.length === 0;
+            detailAdvice.textContent = details.advice;
+            detailAdviceSection.hidden = !details.advice;
             renderProductImage(
                 coverImageFrame,
-                details.coverImage,
-                `Portada de ${productName}`,
-                card.querySelector(".product-visual"),
-                ""
+                details.image,
+                `Vista principal de ${productName}`,
+                "Foto próximamente"
             );
             renderProductImage(
-                nutritionImageFrame,
-                details.nutritionImage,
-                `Ficha nutricional de ${productName}`,
-                null,
-                details.nutritionNote || "Agrega la ruta de la imagen en productDetails para mostrar la ficha."
+                alternateImageFrame,
+                details.alternateImage,
+                `Presentación de ${productName}`,
+                "Foto próximamente"
             );
+            const hasAlternateImage = Boolean(details.alternateImage || !details.image);
+            alternateImageSlide.hidden = !hasAlternateImage;
+            alternateImageButton.hidden = !hasAlternateImage;
+            detailGallery.classList.toggle("single-image", !hasAlternateImage);
             detailGallery.scrollLeft = 0;
             productDialog.showModal();
         }
 
-        productCards.forEach((card) => {
-            const productName = card.querySelector(".add-button").dataset.product;
-            const details = productDetails[productName];
-            if (!details) {
-                throw new Error(`Falta agregar la información de ${productName} a productDetails.`);
-            }
-
-            if (details.coverImage) {
-                const image = document.createElement("img");
-                image.className = "product-photo";
-                image.src = details.coverImage;
-                image.alt = `Portada de ${productName}`;
-                card.querySelector(".product-card-image").insertBefore(image, card.querySelector(".product-visual"));
-                card.querySelector(".product-visual").hidden = true;
-            }
-
-            const detailButton = document.createElement("button");
-            detailButton.className = "detail-button";
-            detailButton.type = "button";
-            detailButton.textContent = "Ver detalles y ficha →";
-            detailButton.setAttribute("aria-haspopup", "dialog");
-            detailButton.addEventListener("click", () => openProductDetails(card));
-            card.querySelector(".product-info").insertBefore(detailButton, card.querySelector(".product-buy"));
-
-            const imageButton = document.createElement("button");
-            imageButton.className = "product-image-open";
-            imageButton.type = "button";
-            imageButton.setAttribute("aria-label", `Ver detalles de ${productName}`);
-            imageButton.setAttribute("aria-haspopup", "dialog");
-            const imageButtonLabel = document.createElement("span");
-            imageButtonLabel.textContent = "Ver detalles →";
-            imageButton.append(imageButtonLabel);
-            imageButton.addEventListener("click", () => openProductDetails(card));
-            card.querySelector(".product-card-image").append(imageButton);
-        });
-
         function sortProducts() {
             const sortMode = sortSelect.value;
             const sortedCards = [...productCards].sort((first, second) => {
-                if (sortMode === "price-asc") {
-                    return Number(first.dataset.price) - Number(second.dataset.price);
+                const firstProduct = productDetails.get(first.dataset.productName);
+                const secondProduct = productDetails.get(second.dataset.productName);
+                const firstName = first.dataset.productName;
+                const secondName = second.dataset.productName;
+                if (sortMode === "price-asc" || sortMode === "price-desc") {
+                    const firstAvailable = getAvailablePrices(firstProduct);
+                    const secondAvailable = getAvailablePrices(secondProduct);
+                    const firstPrice = firstAvailable.length
+                        ? Math.min(...firstAvailable.map(([, amount]) => amount))
+                        : Infinity;
+                    const secondPrice = secondAvailable.length
+                        ? Math.min(...secondAvailable.map(([, amount]) => amount))
+                        : Infinity;
+                    const priceDifference = sortMode === "price-asc"
+                        ? firstPrice - secondPrice
+                        : secondPrice - firstPrice;
+                    if (priceDifference !== 0) {
+                        return priceDifference;
+                    }
                 }
-                if (sortMode === "price-desc") {
-                    return Number(second.dataset.price) - Number(first.dataset.price);
-                }
-                return Number(second.dataset.sales) - Number(first.dataset.sales);
+                return firstName.localeCompare(secondName, "es");
             });
 
-            productsContainer.append(...sortedCards, emptyResults);
+            if (selectedCategory === "proteinas") {
+                const wheyCards = sortedCards.filter((card) => card.dataset.subcategory === "proteinas-whey");
+                const isoCards = sortedCards.filter((card) => card.dataset.subcategory === "proteinas-iso");
+                productsContainer.replaceChildren(
+                    wheyGroupHeading,
+                    ...wheyCards,
+                    isoGroupHeading,
+                    ...isoCards,
+                    emptyResults
+                );
+            } else {
+                productsContainer.replaceChildren(...sortedCards, emptyResults);
+            }
         }
 
         function filterProducts() {
@@ -1233,14 +1741,22 @@
             let visibleCount = 0;
 
             productCards.forEach((card) => {
+                const product = productDetails.get(card.dataset.productName);
                 const matchesCategory = selectedCategory === "todas" || card.dataset.category === selectedCategory;
-                const searchableText = normalizeText(`${card.dataset.category} ${card.textContent}`);
+                const searchableText = normalizeText(
+                    `${card.dataset.category} ${card.textContent} ${product.flavors} ${product.purpose} ${product.features.join(" ")}`
+                );
                 const matchesSearch = searchableText.includes(searchTerm);
                 const isVisible = matchesCategory && matchesSearch;
                 card.hidden = !isVisible;
                 if (isVisible) visibleCount += 1;
             });
 
+            featuredSection.hidden = selectedCategory !== "todas" || searchInput.value.trim() !== "";
+            wheyGroupHeading.hidden = selectedCategory !== "proteinas"
+                || !productCards.some((card) => !card.hidden && card.dataset.subcategory === "proteinas-whey");
+            isoGroupHeading.hidden = selectedCategory !== "proteinas"
+                || !productCards.some((card) => !card.hidden && card.dataset.subcategory === "proteinas-iso");
             resultsStatus.textContent = `Mostrando ${visibleCount} ${visibleCount === 1 ? "producto" : "productos"}`;
             emptyResults.hidden = visibleCount > 0;
         }
@@ -1249,13 +1765,18 @@
             button.addEventListener("click", () => {
                 selectedCategory = button.dataset.filter;
                 productTitle.textContent = categoryNames[selectedCategory];
-                productKicker.textContent = selectedCategory === "todas" ? "Favoritos de la comunidad" : "Catálogo por categoría";
+                productKicker.textContent = selectedCategory === "todas"
+                    ? "Más productos"
+                    : selectedCategory === "proteinas"
+                        ? "Proteínas · Whey e ISO"
+                        : "Catálogo por categoría";
                 productDescription.textContent = selectedCategory === "todas"
-                    ? "Explora los favoritos de Core Gains o filtra por tu categoría preferida."
-                    : `Explora los productos de ${categoryNames[selectedCategory].replace(".", "")}.`;
+                    ? "Explora los productos disponibles o filtra por categoría."
+                    : categoryDescriptions[selectedCategory];
                 categoryButtons.forEach((categoryButton) => {
                     categoryButton.setAttribute("aria-pressed", String(categoryButton === button));
                 });
+                sortProducts();
                 filterProducts();
                 document.querySelector("#productos").scrollIntoView({ behavior: "smooth" });
             });

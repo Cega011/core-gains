@@ -774,7 +774,12 @@
             font-size: 10px;
         }
         .footer .logo { color: var(--white); font-size: 16px; }
-        .footer-note { text-align: right; }
+        .footer-note {
+            display: grid;
+            gap: 4px;
+            text-align: right;
+        }
+        .footer-privacy-note { color: #d5d9d2; }
         .social-link { color: var(--lime); font-size: 11px; font-weight: 800; }
         .social-link:hover { text-decoration: underline; }
         .sr-only {
@@ -1042,7 +1047,10 @@
         <a class="logo" href="#" aria-label="Core Gains, inicio"><img class="logo-image" src="images/logo-core-gains-header-transparent.png" alt="Core Gains"></a>
         <span>© <span id="year"></span> Core Gains. Todos los derechos reservados.</span>
         <a class="social-link" href="https://www.instagram.com/coregains.ls/" target="_blank" rel="noopener noreferrer">Instagram · @coregains.ls</a>
-        <span class="footer-note">Los suplementos no sustituyen una alimentación equilibrada.</span>
+        <div class="footer-note">
+            <span>Los suplementos no sustituyen una alimentación equilibrada.</span>
+            <span class="footer-privacy-note">Usamos estadísticas anónimas para mejorar la página.</span>
+        </div>
     </footer>
     <div class="sr-only" id="cart-message" aria-live="polite"></div>
 
@@ -1815,5 +1823,8 @@
         filterProducts();
         document.querySelector("#year").textContent = String(new Date().getFullYear());
     </script>
+    <!-- Cloudflare Web Analytics -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6bebdb393f6741768b0a017067f49b63"}'></script>
+    <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
